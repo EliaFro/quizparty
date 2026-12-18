@@ -95,7 +95,7 @@ function installFakePeer() {
     await one.locator('#play-result.active').waitFor(); await two.locator('#play-result.active').waitFor();
     assert.match(await one.locator('#pr-verdict').innerText(),/Correct/);
     assert.match(await two.locator('#pr-verdict').innerText(),/Wrong/);
-    await host.getByRole('button',{name:'Podium 🏆'}).click();
+    await host.getByRole('button',{name:'Final results'}).click();
     await one.locator('#play-end.active').waitFor();
     assert.match(await one.locator('#pe-rank').innerText(),/1st place/);
     await host.getByRole('button',{name:'Play again'}).click();

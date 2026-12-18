@@ -25,20 +25,23 @@ function renderLibrary() {
   showView('view-library');
   const list = $('#lib-list');
   const quizzes = getQuizzes();
+  $('#lib-count').textContent = quizzes.length === 1 ? '1 saved quiz' : quizzes.length + ' saved quizzes';
   if (!quizzes.length) {
     list.innerHTML = '<p class="empty-note">No quizzes yet — create one!</p>';
     return;
   }
   list.innerHTML = quizzes.map(q => `
     <div class="quiz-item" data-id="${esc(q.id)}">
-      <div class="qi-info">
+      <div class="qi-info"><span class="quiz-icon" aria-hidden="true">Q</span><div>
         <b>${esc(q.title.trim() || 'Untitled quiz')}</b>
         <small>${q.questions.length} question${q.questions.length === 1 ? '' : 's'}</small>
+      </div></div>
+      <div class="quiz-actions">
+        <button class="btn primary" data-act="host">Host ▶</button>
+        <button class="btn" data-act="edit">Edit</button>
+        <button class="btn" data-act="export">Export</button>
+        <button class="btn danger" data-act="del">Delete</button>
       </div>
-      <button class="btn primary" data-act="host">Host ▶</button>
-      <button class="btn" data-act="edit">Edit</button>
-      <button class="btn" data-act="export">Export</button>
-      <button class="btn danger" data-act="del">Delete</button>
     </div>`).join('');
 }
 

@@ -24,7 +24,8 @@ function safeSend(conn, message) {
 function isRecord(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
-const SHAPES = ['▲', '◆', '●', '■'];
+// Lettered answers distinguish this interface without relying only on colour.
+const SHAPES = ['A', 'B', 'C', 'D'];
 
 const $ = sel => document.querySelector(sel);
 
