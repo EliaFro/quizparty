@@ -35,8 +35,8 @@ function edRenderQuestion() {
   $('#ed-answers').innerHTML = q.answers.map((a, i) => `
     <div class="ans-row" data-i="${i}">
       <div class="ans-swatch c${i}">${SHAPES[i]}</div>
-      <input type="text" maxlength="100" placeholder="Answer ${i + 1}${i >= 2 ? ' (optional)' : ''}" value="${esc(a.text)}">
-      <input type="checkbox" title="Correct answer" ${a.correct ? 'checked' : ''}>
+      <input type="text" aria-label="Answer ${i + 1}" maxlength="100" placeholder="Answer ${i + 1}${i >= 2 ? ' (optional)' : ''}" value="${esc(a.text)}">
+      <input type="checkbox" aria-label="Mark answer ${i + 1} correct" title="Correct answer" ${a.correct ? 'checked' : ''}>
       ${q.answers.length > 2 ? '<button class="btn sm" data-act="rm" title="Remove">✕</button>' : ''}
     </div>`).join('');
   $('#ed-adda').style.display = q.answers.length < 4 ? '' : 'none';

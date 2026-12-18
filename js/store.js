@@ -25,7 +25,10 @@ function sampleQuiz() {
 function getQuizzes() {
   try {
     const raw = localStorage.getItem(LS_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const stored = JSON.parse(raw);
+      if (Array.isArray(stored)) return stored;
+    }
   } catch (e) { /* corrupted storage — reseed */ }
   const seed = [sampleQuiz()];
   saveQuizzes(seed);
@@ -74,6 +77,7 @@ function validateQuiz(quiz) {
   if (!quiz.questions.length) problems.push('• Add at least one question.');
   quiz.questions.forEach((q, i) => {
     const n = i + 1;
+    if (![5, 10, 20, 30, 60, 90].includes(q.time)) problems.push('• Question ' + n + ' has an invalid time limit.');
     if (!q.text.trim()) problems.push(`• Question ${n} has no text.`);
     const filled = q.answers.filter(a => a.text.trim());
     if (filled.length < 2) problems.push(`• Question ${n} needs at least 2 answers.`);
@@ -95,21 +99,24 @@ function normalizeQuiz(quiz) {
 
 function importQuizJson(text) {
   const data = JSON.parse(text);
-  if (!data || typeof data.title !== 'string' || !Array.isArray(data.questions)) {
+  if (!isRecord(data) || typeof data.title !== 'string' || !Array.isArray(data.questions)) {
     throw new Error('Not a QuizParty quiz file');
   }
   const quiz = {
     id: uid(),
     title: String(data.title).slice(0, 80),
-    questions: data.questions.map(q => ({
-      text: String(q.text || '').slice(0, 200),
-      answers: (Array.isArray(q.answers) ? q.answers : []).slice(0, 4).map(a => ({
-        text: String(a.text || '').slice(0, 100),
-        correct: !!a.correct,
-      })),
-      time: [5, 10, 20, 30, 60, 90].includes(+q.time) ? +q.time : 20,
-      points: ['standard', 'double', 'none'].includes(q.points) ? q.points : 'standard',
-    })),
+    questions: data.questions.map((q, i) => {
+      if (!isRecord(q) || !Array.isArray(q.answers) || q.answers.length < 2 || q.answers.length > 4 ||
+          typeof q.text !== 'string' || q.answers.some(a => !isRecord(a) || typeof a.text !== 'string' || typeof a.correct !== 'boolean')) {
+        throw new Error('Question ' + (i + 1) + ' has an invalid question or answer format.');
+      }
+      return {
+        text: q.text.slice(0, 200),
+        answers: q.answers.map(a => ({ text: a.text.slice(0, 100), correct: a.correct })),
+        time: [5, 10, 20, 30, 60, 90].includes(+q.time) ? +q.time : 20,
+        points: ['standard', 'double', 'none'].includes(q.points) ? q.points : 'standard',
+      };
+    }),
   };
   if (!quiz.questions.length) throw new Error('Quiz has no questions');
   return quiz;

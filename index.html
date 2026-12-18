@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>QuizParty — live quiz game, no server needed</title>
 <meta name="description" content="Open-source Kahoot-style live quiz game. Host on any screen, players join on their phones. 100% peer-to-peer — no backend, no accounts, free forever.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎉</text></svg>">
@@ -21,7 +21,7 @@
     <div class="home-cards">
       <div class="card">
         <h2>Join a game</h2>
-        <input id="home-pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Game PIN" autocomplete="off">
+        <input id="home-pin" aria-label="Game PIN" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Game PIN" autocomplete="off">
         <button id="home-join" class="btn dark big">Enter</button>
       </div>
       <div class="card">
@@ -58,7 +58,7 @@
   <div class="page wide">
     <header class="page-head">
       <button class="btn ghost" onclick="location.hash='library'">← Quizzes</button>
-      <input id="ed-title" class="title-input" placeholder="Quiz title" maxlength="80">
+      <input id="ed-title" aria-label="Quiz title" class="title-input" placeholder="Quiz title" maxlength="80">
       <div class="head-actions">
         <button id="ed-export" class="btn">Export</button>
         <button id="ed-host" class="btn primary">Host ▶</button>
@@ -79,7 +79,7 @@
             <button id="ed-qdel" class="btn sm danger" title="Delete">🗑</button>
           </div>
         </div>
-        <textarea id="ed-qtext" rows="2" placeholder="Type your question…" maxlength="200"></textarea>
+        <textarea id="ed-qtext" aria-label="Question text" rows="2" placeholder="Type your question…" maxlength="200"></textarea>
         <div class="q-opts">
           <label>Time limit
             <select id="ed-qtime">
@@ -106,14 +106,15 @@
 
 <!-- ============ HOST ============ -->
 <section id="view-host" class="view dark-bg">
+  <p id="host-connection-status" class="connection-status" role="status" hidden><span id="host-status-text"></span> <button type="button" id="host-reconnect" class="btn sm" hidden>Retry</button></p>
 
   <div id="host-connecting" class="hsub">
-    <div class="center-box"><div class="spinner"></div><p>Opening room…</p></div>
+    <div class="center-box"><div class="spinner"></div><p role="status">Opening room…</p><button class="btn" onclick="location.hash='library'">Cancel</button></div>
   </div>
 
   <div id="host-error" class="hsub">
-    <div class="center-box card"><h2>😵 Connection problem</h2><p id="host-error-msg"></p>
-      <button class="btn primary" onclick="location.reload()">Try again</button></div>
+    <div class="center-box card"><h2>😵 Connection problem</h2><p id="host-error-msg" role="alert"></p>
+      <button class="btn primary" onclick="location.reload()">Try again</button><button class="btn" onclick="location.hash='library'">Back to quizzes</button></div>
   </div>
 
   <div id="host-lobby" class="hsub">
@@ -126,8 +127,9 @@
     <div id="h-players" class="chips"></div>
     <p class="on-dark muted" id="h-hint">Waiting for players… (click a name to remove)</p>
     <div class="lobby-foot">
-      <span id="h-count" class="count-pill">0</span>
+      <span id="h-count" aria-live="polite" aria-label="Connected players" class="count-pill">0</span>
       <button id="h-start" class="btn primary big" disabled>Start</button>
+      <button class="btn ghost-dark" onclick="location.hash='library'">Close room</button>
     </div>
   </div>
 
@@ -175,10 +177,10 @@
     <div class="center-box">
       <h1 class="logo sm">Quiz<span>Party!</span></h1>
       <div class="card join-card">
-        <input id="p-pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Game PIN" autocomplete="off">
-        <input id="p-name" type="text" maxlength="20" placeholder="Nickname" autocomplete="off">
+        <input id="p-pin" aria-label="Game PIN" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Game PIN" autocomplete="off">
+        <input id="p-name" aria-label="Nickname" type="text" maxlength="20" placeholder="Nickname" autocomplete="off">
         <button id="p-join" class="btn dark big full">Join!</button>
-        <p id="p-join-err" class="err"></p>
+        <p id="p-join-err" class="err" role="status"></p><button type="button" class="btn ghost" id="p-cancel">Back to home</button>
       </div>
     </div>
   </div>
@@ -202,7 +204,7 @@
 
   <div id="play-answered" class="psub">
     <div class="center-box">
-      <h2 class="on-dark">Answer locked in! 🔒</h2>
+      <h2 class="on-dark" id="pa-message" role="status">Submitting answer…</h2>
       <p class="on-dark muted">Was it the right one…?</p>
       <div class="spinner"></div>
     </div>
@@ -231,7 +233,8 @@
   <div id="play-dropped" class="psub">
     <div class="center-box card">
       <h2>Connection lost</h2>
-      <p id="pd-msg" class="muted">The host ended the game or the connection dropped.</p>
+      <p id="pd-msg" class="muted" role="status">The host ended the game or the connection dropped.</p>
+      <button type="button" id="p-reconnect" class="btn primary" hidden>Reconnect</button>
       <button class="btn primary" onclick="location.hash=''">Home</button>
     </div>
   </div>

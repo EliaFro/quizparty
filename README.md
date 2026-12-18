@@ -69,3 +69,34 @@ Issues and PRs are welcome. The whole app is vanilla HTML/CSS/JS — if you can 
 ## License
 
 [MIT](LICENSE) — do whatever you like. QuizParty is not affiliated with Kahoot! in any way; it's an independent open-source homage to the live-quiz format.
+
+## QuizNight fork: Phase 1
+
+This fork is being developed as an independent party quiz platform. The original
+QuizParty author and MIT license are retained. The current baseline remains at
+https://quiznight-nine.vercel.app/ until the owner approves a reviewed release.
+
+The Phase 1 branch is still a static website. It requires no API keys, paid
+services, database or production build step. It continues to rely on the public
+PeerJS signaling broker and direct WebRTC data channels; the host must remain
+open. Connections between preview and production origins deliberately use
+different room namespaces.
+
+See [Phase 1 notes](docs/PHASE1.md) for implemented behavior, test results,
+limitations and next steps.
+
+### Test locally
+
+Run from the repository root with Node.js 20+ and Python 3:
+
+```sh
+node --test tests/foundation.test.cjs
+python3 -m http.server 8080
+```
+
+Open http://localhost:8080/ in two tabs. For actual phones, use an HTTPS
+deployment preview. For the optional deterministic UI smoke test, install
+Playwright locally and its Chromium browser, run the static server, then run
+`node tests/browser-smoke.cjs`. Set `CHROMIUM` to an existing supported Chromium
+binary if needed, or `QUIZNIGHT_TEST_URL` to a different local server URL.
+The smoke test substitutes fake peers; it does not verify Internet WebRTC.

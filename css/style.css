@@ -289,3 +289,23 @@ button, input, select, textarea { font: inherit; }
 #play-result.good { background: var(--ok); }
 #play-result.bad { background: var(--bad); }
 #pe-medal { font-size: 4rem; }
+
+/* Phase 1: connection feedback, accessible focus and narrow screens. */
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #ffa602; outline-offset: 3px; }
+.connection-status { position: sticky; top: 0; z-index: 3; background: #fff3cc; color: #333; padding: .6rem 1rem; text-align: center; }
+.chip { border: 0; }
+.answer-tile:disabled { opacity: .7; cursor: default; }
+.answer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.answer-tile, .q-top h2, .p-qtext, .qi-info, .chip { overflow-wrap: anywhere; min-width: 0; }
+.home-cards, .home-cards .card, .pinbar, .join-card { max-width: 100%; }
+@media (max-width: 380px) {
+  .pin-big { font-size: 2rem; letter-spacing: 3px; }
+  .q-mid { padding: 0; gap: .3rem; }
+  .timer-circle { width: 65px; height: 65px; font-size: 1.5rem; }
+  .answered-pill { padding: .4rem; }
+  .answer-tile { padding: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
