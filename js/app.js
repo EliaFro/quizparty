@@ -7,7 +7,8 @@ function setCleanup(fn) { routeCleanup = fn; }
 
 function route() {
   if (routeCleanup) { try { routeCleanup(); } catch (e) {} routeCleanup = null; }
-  const h = decodeURIComponent(location.hash.slice(1));
+  let h;
+  try { h = decodeURIComponent(location.hash.slice(1)); } catch { h = ''; }
   if (h === 'library') renderLibrary();
   else if (h.startsWith('editor/')) renderEditor(h.slice(7));
   else if (h.startsWith('host/')) startHost(h.slice(5));
@@ -29,7 +30,7 @@ function renderLibrary() {
     return;
   }
   list.innerHTML = quizzes.map(q => `
-    <div class="quiz-item" data-id="${q.id}">
+    <div class="quiz-item" data-id="${esc(q.id)}">
       <div class="qi-info">
         <b>${esc(q.title.trim() || 'Untitled quiz')}</b>
         <small>${q.questions.length} question${q.questions.length === 1 ? '' : 's'}</small>
