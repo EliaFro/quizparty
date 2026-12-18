@@ -272,6 +272,15 @@ class HostGame {
     this.renderPlayerChips();
 
     $('#h-start').onclick = () => this.startQuestion(0);
+    $('#h-copy-status').textContent = '';
+    $('#h-copy-link').onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(joinUrl(this.pin));
+        if (!this.destroyed) $('#h-copy-status').textContent = 'Join link copied.';
+      } catch {
+        if (!this.destroyed) $('#h-copy-status').textContent = 'Copy the address and share the PIN, or scan the code.';
+      }
+    };
     $('#h-players').onclick = e => {
       const chip = e.target.closest('.chip');
       if (!chip) return;
@@ -294,6 +303,7 @@ class HostGame {
       .map(([id, p]) => `<button type="button" class="chip" data-id="${id}" aria-label="Remove ${esc(p.name)}">${esc(p.name)}${p.conn?.open ? '' : ' (offline)'}</button>`).join('');
     $('#h-players').innerHTML = chips;
     $('#h-count').textContent = this.connectedCount();
+    $('#h-hint').textContent = this.connectedCount() ? 'Select a player to remove them.' : 'Waiting for players…';
     $('#h-start').disabled = this.connectedCount() === 0;
   }
 
@@ -399,7 +409,7 @@ class HostGame {
     showSub('view-host', 'host-reveal');
 
     const last = this.qIndex === this.quiz.questions.length - 1;
-    $('#hr-next').textContent = last ? 'Podium 🏆' : 'Scoreboard';
+    $('#hr-next').textContent = last ? 'Final results' : 'Leaderboard';
     $('#hr-next').onclick = () => last ? this.showPodium() : this.showScoreboard();
   }
 

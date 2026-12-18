@@ -1,20 +1,23 @@
-# 🎉 QuizParty
+# QuizNight
 
-**Free, open-source Kahoot-style live quiz game — with no backend at all.**
+An independent quiz-party platform built from the MIT-licensed [QuizParty](https://github.com/arvindfroi/quizparty) project.
+Original author and contributors are credited in [LICENSE](LICENSE).
 
-Put the host screen on a projector or TV, and everyone in the room joins on their phone with a 6-digit game PIN (or by scanning a QR code). Answer fast, climb the scoreboard, win the podium.
+Live site: https://quiznight-nine.vercel.app/
 
-**▶ Play now: https://arvindfroi.github.io/quizparty/**
+## Play together
+
+Host a quiz on your laptop or TV, then invite friends to join on their phones with a six-digit PIN, QR code or join link. Answer quickly, climb the leaderboard and celebrate the winners.
 
 ## How can it work without a server?
 
-The host's browser *is* the game server. QuizParty uses **WebRTC data channels** (via [PeerJS](https://peerjs.com)): every player's phone connects directly to the host's browser, peer-to-peer. The only third-party involvement is PeerJS's free public signaling broker, which is used once per player to *establish* the connection — after that, all game traffic flows directly between the devices. No accounts, no database, no game data ever touches a server.
+The host's browser *is* the game server. QuizNight uses **WebRTC data channels** (via [PeerJS](https://peerjs.com)): every player's phone connects directly to the host's browser, peer-to-peer. The only third-party involvement is PeerJS's free public signaling broker, which is used once per player to *establish* the connection — after that, all game traffic flows directly between the devices. No accounts, no database, no game data ever touches a server.
 
 Your quizzes are stored in your browser's localStorage and can be exported/imported as JSON files.
 
 ## Features
 
-- 🎨 Kahoot-style gameplay: colored shape answers, countdown timer, speed-based scoring (500–1000 pts), streak bonuses, scoreboard between questions, podium at the end
+- Live gameplay: lettered, colored answer cards, countdown timer, speed-based scoring (500–1000 pts), streak bonuses, scoreboard between questions, podium at the end
 - ✏️ Quiz editor: 2–4 answers per question, multiple correct answers, per-question time limit (5–90 s) and point multiplier (standard / double / none)
 - 📱 Players join with a PIN or QR code — nothing to install
 - 🔁 Play again with the same room, late joiners welcome mid-game
@@ -26,7 +29,7 @@ Your quizzes are stored in your browser's localStorage and can be exported/impor
 It's a plain static site — no build step, no dependencies to install:
 
 ```bash
-git clone https://github.com/arvindfroi/quizparty.git
+git clone https://github.com/EliaFro/quizparty.git
 cd quizparty
 python -m http.server 8080   # or any static file server
 ```
@@ -68,29 +71,27 @@ Issues and PRs are welcome. The whole app is vanilla HTML/CSS/JS — if you can 
 
 ## License
 
-[MIT](LICENSE) — do whatever you like. QuizParty is not affiliated with Kahoot! in any way; it's an independent open-source homage to the live-quiz format.
+[MIT](LICENSE) — do whatever you like. QuizNight is an independent open-source live quiz platform, not affiliated with Kahoot!
 
-## QuizNight fork: Phase 1
+## QuizNight development
 
 This fork is being developed as an independent party quiz platform. The original
-QuizParty author and MIT license are retained. The current baseline remains at
-https://quiznight-nine.vercel.app/ until the owner approves a reviewed release.
+QuizParty author and MIT license are retained. Production is hosted at https://quiznight-nine.vercel.app/. Phase 1 was merged by owner request; its manual preview device checks remained outstanding.
 
-The Phase 1 branch is still a static website. It requires no API keys, paid
+QuizNight is still a static website. It requires no API keys, paid
 services, database or production build step. It continues to rely on the public
 PeerJS signaling broker and direct WebRTC data channels; the host must remain
 open. Connections between preview and production origins deliberately use
 different room namespaces.
 
-See [Phase 1 notes](docs/PHASE1.md) for implemented behavior, test results,
-limitations and next steps.
+See [Phase 1 notes](docs/PHASE1.md) for multiplayer behavior, test results and limitations, and [Phase 2 notes](docs/PHASE2.md) for the interface changes and release checklist.
 
 ### Test locally
 
 Run from the repository root with Node.js 20+ and Python 3:
 
 ```sh
-node --test tests/foundation.test.cjs
+node --test tests/*.test.cjs
 python3 -m http.server 8080
 ```
 

@@ -170,3 +170,15 @@ test('JSON import preserves Maltese bilingual answers and rejects malformed rows
   assert.equal(quiz.questions[0].text,'X’jissejjaħ?'); assert.equal(quiz.questions[0].answers[0].text,'Lace / Bizzilla');
   assert.throws(() => h.run('importQuizJson(JSON.stringify({title:"Bad",questions:[null]}))'),/invalid/);
 });
+test('host copy link includes room PIN; denied clipboard gives fallback guidance', async () => {
+  const h = harness(), g = h.game();
+  g.pin = '123456';
+  h.run('globalThis.navigator = {clipboard: {writeText: async value => {globalThis.copied = value;}}}');
+  g.renderLobby();
+  await h.element('#h-copy-link').onclick();
+  assert.equal(h.run('copied'), 'http://localhost:8000/#join/123456');
+  assert.match(h.element('#h-copy-status').textContent, /copied/);
+  h.run('navigator.clipboard.writeText = async () => {throw new Error("denied");}');
+  await h.element('#h-copy-link').onclick();
+  assert.match(h.element('#h-copy-status').textContent, /share the PIN/);
+});

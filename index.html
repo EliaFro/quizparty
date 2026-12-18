@@ -3,12 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QuizParty — live quiz game, no server needed</title>
-<meta name="description" content="Open-source Kahoot-style live quiz game. Host on any screen, players join on their phones. 100% peer-to-peer — no backend, no accounts, free forever.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎉</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
+<title>QuizNight — Live quiz parties</title>
+<meta name="description" content="Host live quizzes with friends. Create a quiz, share a game PIN, and play together on any device.">
+<meta name="theme-color" content="#111717">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -16,23 +14,42 @@
 <!-- ============ HOME ============ -->
 <section id="view-home" class="view">
   <div class="home-wrap">
-    <h1 class="logo">Quiz<span>Party!</span></h1>
-    <p class="tagline">Kahoot-style live quizzes — free, open source, no server.</p>
-    <div class="home-cards">
-      <div class="card">
-        <h2>Join a game</h2>
-        <input id="home-pin" aria-label="Game PIN" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Game PIN" autocomplete="off">
-        <button id="home-join" class="btn dark big">Enter</button>
+    <header class="home-header">
+      <a class="brand" href="#" aria-label="QuizNight home">
+        <span class="brand-mark" aria-hidden="true">Q</span><span>Quiz<span class="brand-accent">Night</span></span>
+      </a>
+      <a class="text-link" href="https://github.com/EliaFro/quizparty" target="_blank" rel="noopener">Source code ↗</a>
+    </header>
+    <main class="home-main">
+      <div class="home-intro">
+        <h1>Make tonight<br>a <span class="brand-accent">quiz night.</span></h1>
+        <p>Get your friends together, pick a quiz and compete live from your phones.</p>
+        <div class="home-art" aria-hidden="true">
+          <div class="art-card art-one"><span>A</span><i></i><i></i></div>
+          <div class="art-card art-two"><span>B</span><i></i><i></i></div>
+          <div class="art-card art-three"><span>✓</span><i></i><i></i></div>
+        </div>
       </div>
-      <div class="card">
-        <h2>Host a game</h2>
-        <p class="muted">Create a quiz and put this screen where everyone can see it.</p>
-        <button id="home-host" class="btn primary big">My quizzes</button>
+      <div class="home-cards">
+        <div class="card join-home-card">
+          <h2>Join a game</h2>
+          <p class="muted">Enter the 6-digit PIN from your host.</p>
+          <label for="home-pin" class="field-label">Game PIN</label>
+          <input id="home-pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="000000" autocomplete="off">
+          <button id="home-join" class="btn primary big">Enter <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="card host-home-card">
+          <div>
+            <h2>Host a game</h2>
+            <p class="muted">Create or choose a quiz for the group.</p>
+          </div>
+          <button id="home-host" class="btn big">My quizzes <span aria-hidden="true">→</span></button>
+        </div>
       </div>
-    </div>
+    </main>
     <footer class="home-foot">
-      <a href="https://github.com/arvindfroi/quizparty" target="_blank" rel="noopener">GitHub</a> ·
-      100% peer-to-peer · your quizzes stay in your browser
+      <span>Free &amp; open source. No player accounts.</span>
+      <span>Quizzes saved on this browser · <a href="https://github.com/EliaFro/quizparty/blob/main/LICENSE" target="_blank" rel="noopener">MIT licence</a></span>
     </footer>
   </div>
 </section>
@@ -41,8 +58,8 @@
 <section id="view-library" class="view">
   <div class="page">
     <header class="page-head">
-      <button class="btn ghost" onclick="location.hash=''">← Home</button>
-      <h1>My quizzes</h1>
+      <a class="brand" href="#" aria-label="QuizNight home"><span class="brand-mark" aria-hidden="true">Q</span><span>Quiz<span class="brand-accent">Night</span></span></a>
+      <div class="page-heading"><h1>My quizzes</h1><p id="lib-count" class="muted" aria-live="polite"></p></div>
       <div class="head-actions">
         <button id="lib-import" class="btn">Import</button>
         <button id="lib-new" class="btn primary">+ New quiz</button>
@@ -57,7 +74,7 @@
 <section id="view-editor" class="view">
   <div class="page wide">
     <header class="page-head">
-      <button class="btn ghost" onclick="location.hash='library'">← Quizzes</button>
+      <button class="btn ghost" onclick="location.hash='library'">← My quizzes</button>
       <input id="ed-title" aria-label="Quiz title" class="title-input" placeholder="Quiz title" maxlength="80">
       <div class="head-actions">
         <button id="ed-export" class="btn">Export</button>
@@ -66,6 +83,7 @@
     </header>
     <div class="editor-grid">
       <aside class="q-side">
+        <div class="section-label">Questions</div>
         <div id="ed-qlist"></div>
         <button id="ed-addq" class="btn dark full">+ Add question</button>
       </aside>
@@ -79,6 +97,7 @@
             <button id="ed-qdel" class="btn sm danger" title="Delete">🗑</button>
           </div>
         </div>
+        <label class="field-label" for="ed-qtext">Question</label>
         <textarea id="ed-qtext" aria-label="Question text" rows="2" placeholder="Type your question…" maxlength="200"></textarea>
         <div class="q-opts">
           <label>Time limit
@@ -96,9 +115,10 @@
             </select>
           </label>
         </div>
+        <div class="section-label">Answer options</div>
         <div id="ed-answers"></div>
         <button id="ed-adda" class="btn full">+ Add answer</button>
-        <p class="muted hint">Tick the checkbox on every correct answer (at least one).</p>
+        <p class="muted hint">Select at least one correct answer.</p>
       </div>
     </div>
   </div>
@@ -118,22 +138,32 @@
   </div>
 
   <div id="host-lobby" class="hsub">
-    <div class="pinbar card">
-      <div class="pin-join">Join at <b id="h-url"></b><br>with game PIN:</div>
-      <div class="pin-big" id="h-pin"></div>
-      <div id="h-qr" class="qr"></div>
-    </div>
-    <h2 id="h-quiz-title" class="on-dark"></h2>
-    <div id="h-players" class="chips"></div>
-    <p class="on-dark muted" id="h-hint">Waiting for players… (click a name to remove)</p>
-    <div class="lobby-foot">
-      <span id="h-count" aria-live="polite" aria-label="Connected players" class="count-pill">0</span>
-      <button id="h-start" class="btn primary big" disabled>Start</button>
+    <header class="game-header">
+      <span class="brand"><span class="brand-mark" aria-hidden="true">Q</span><span>Quiz<span class="brand-accent">Night</span></span></span>
       <button class="btn ghost-dark" onclick="location.hash='library'">Close room</button>
+    </header>
+    <div class="lobby-content">
+      <h2 id="h-quiz-title"></h2>
+      <div class="pinbar card">
+        <div class="pin-info">
+          <p class="field-label">Game PIN</p>
+          <div class="pin-big" id="h-pin" aria-label="Game PIN"></div>
+          <p class="pin-join">Join at <b id="h-url"></b></p>
+          <button type="button" class="btn" id="h-copy-link">Copy join link</button>
+          <span id="h-copy-status" role="status" class="muted"></span>
+        </div>
+        <div class="qr-panel"><div id="h-qr" class="qr"></div><span class="muted">Scan to join</span></div>
+      </div>
+      <div class="lobby-players">
+        <div class="lobby-players-head"><h3>Players <span id="h-count" class="count-pill" aria-live="polite" aria-label="Connected players">0</span></h3><span class="muted" id="h-hint">Waiting for players…</span></div>
+        <div id="h-players" class="chips"></div>
+      </div>
     </div>
+    <div class="lobby-foot"><button id="h-start" class="btn primary big" disabled>Start</button></div>
   </div>
 
   <div id="host-question" class="hsub">
+    <div class="game-header"><span class="brand"><span class="brand-mark" aria-hidden="true">Q</span><span>Quiz<span class="brand-accent">Night</span></span></span><span class="screen-label">Live quiz</span></div>
     <div class="q-top">
       <span class="q-progress" id="hq-progress"></span>
       <h2 id="hq-text"></h2>
@@ -147,6 +177,7 @@
   </div>
 
   <div id="host-reveal" class="hsub">
+    <div class="game-header"><span class="brand"><span class="brand-mark" aria-hidden="true">Q</span><span>Quiz<span class="brand-accent">Night</span></span></span><span class="screen-label">Answers</span></div>
     <div class="q-top"><h2 id="hr-text"></h2></div>
     <div class="histo" id="hr-histo"></div>
     <div class="answer-grid" id="hr-grid"></div>
@@ -154,13 +185,15 @@
   </div>
 
   <div id="host-board" class="hsub">
-    <h1 class="board-title">Scoreboard</h1>
+    <div class="game-header"><span class="brand"><span class="brand-mark" aria-hidden="true">Q</span><span>Quiz<span class="brand-accent">Night</span></span></span></div>
+    <h1 class="board-title">Leaderboard</h1>
     <div class="board" id="hb-rows"></div>
     <div class="next-bar"><button id="hb-next" class="btn primary big">Next</button></div>
   </div>
 
   <div id="host-podium" class="hsub">
-    <h1 class="board-title">🏆 Podium</h1>
+    <div class="game-header"><span class="brand"><span class="brand-mark" aria-hidden="true">Q</span><span>Quiz<span class="brand-accent">Night</span></span></span></div>
+    <h1 class="board-title">Final results</h1>
     <div class="podium" id="hp-podium"></div>
     <div class="board small" id="hp-rest"></div>
     <div class="next-bar">
@@ -175,9 +208,12 @@
 
   <div id="play-join" class="psub">
     <div class="center-box">
-      <h1 class="logo sm">Quiz<span>Party!</span></h1>
+      <a class="brand player-brand" href="#" aria-label="QuizNight home"><span class="brand-mark" aria-hidden="true">Q</span><span>Quiz<span class="brand-accent">Night</span></span></a>
       <div class="card join-card">
+        <h1>Join a game</h1>
+        <label for="p-pin" class="field-label">Game PIN</label>
         <input id="p-pin" aria-label="Game PIN" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="Game PIN" autocomplete="off">
+        <label for="p-name" class="field-label">Nickname</label>
         <input id="p-name" aria-label="Nickname" type="text" maxlength="20" placeholder="Nickname" autocomplete="off">
         <button id="p-join" class="btn dark big full">Join!</button>
         <p id="p-join-err" class="err" role="status"></p><button type="button" class="btn ghost" id="p-cancel">Back to home</button>
@@ -187,7 +223,7 @@
 
   <div id="play-wait" class="psub">
     <div class="center-box">
-      <h2 class="on-dark">You're in, <span id="pw-name"></span>! 🎉</h2>
+      <div class="status-orb" aria-hidden="true">✓</div><h2 class="on-dark">You're in, <span id="pw-name"></span>!</h2>
       <p class="on-dark muted">See your name on the big screen? Waiting for the host to start…</p>
       <div class="spinner"></div>
     </div>
@@ -196,7 +232,7 @@
   <div id="play-question" class="psub">
     <div class="p-qhead">
       <span id="pq-progress"></span>
-      <span class="p-timer" id="pq-timer"></span>
+      <span class="p-timer" id="pq-timer" aria-label="Seconds remaining"></span>
     </div>
     <p class="p-qtext" id="pq-text"></p>
     <div class="answer-grid player" id="pq-grid"></div>
@@ -204,7 +240,7 @@
 
   <div id="play-answered" class="psub">
     <div class="center-box">
-      <h2 class="on-dark" id="pa-message" role="status">Submitting answer…</h2>
+      <div class="status-orb" aria-hidden="true">✓</div><h2 class="on-dark" id="pa-message" role="status">Submitting answer…</h2>
       <p class="on-dark muted">Was it the right one…?</p>
       <div class="spinner"></div>
     </div>
